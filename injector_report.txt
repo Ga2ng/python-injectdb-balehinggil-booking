@@ -1,0 +1,226 @@
+=== LAPORAN INJEKSI DATA BOOKING ===
+Waktu Selesai: 2026-06-13 18:16:15
+
+1. DATA BERHASIL DI-CONVERT (Total: 209 baris)
+
+2. DATA GAGAL DI-CONVERT (Total: 7 baris)
+ - Baris 3: Tri -> Error Convert: Gagal menyiapkan unit/guest: Unit 'B-26-18' tidak terdaftar di database
+ - Baris 9: Idoy -> Error Convert: Gagal menyiapkan unit/guest: Unit kosong atau tidak valid (-)
+ - Baris 85: anggi -> Error Convert: Gagal menyiapkan unit/guest: Unit 'A-26-20' tidak terdaftar di database
+ - Baris 198: johanes -> Error Convert: Gagal menyiapkan unit/guest: Unit 'A-26-20' tidak terdaftar di database
+ - Baris 199: johanes -> Error Convert: Gagal menyiapkan unit/guest: Unit 'A-26-20' tidak terdaftar di database
+ - Baris 205: fahmi -> Error Convert: Gagal menyiapkan unit/guest: Unit 'A-26-20' tidak terdaftar di database
+ - Baris 206: fahmi -> Error Convert: Gagal menyiapkan unit/guest: Unit 'A-26-20' tidak terdaftar di database
+
+3. DATA BERHASIL DI-INJECT KE DB (Total: 209 baris)
+ - Baris 2: Pamuji
+ - Baris 4: Davin
+ - Baris 5: Rafly
+ - Baris 6: Fuat Imran
+ - Baris 7: Nur
+ - Baris 8: Okta
+ - Baris 10: Putri
+ - Baris 11: Ryan
+ - Baris 12: Weny
+ - Baris 13: Vega
+ - Baris 14: Rayza
+ - Baris 15: Indira
+ - Baris 16: Indira
+ - Baris 17: Indira
+ - Baris 18: Achmad
+ - Baris 19: Dito
+ - Baris 20: kelvin
+ - Baris 21: andien
+ - Baris 22: alisia
+ - Baris 23: ika
+ - Baris 24: balqish
+ - Baris 25: adi
+ - Baris 26: mirza
+ - Baris 27: hanifah
+ - Baris 28: doni
+ - Baris 29: putra
+ - Baris 30: putra
+ - Baris 31: Agil
+ - Baris 32: novi
+ - Baris 33: roy
+ - Baris 34: ilham
+ - Baris 35: kayla
+ - Baris 36: ika
+ - Baris 37: yunika
+ - Baris 38: fajar
+ - Baris 39: hiratsu
+ - Baris 40: khusnul
+ - Baris 41: fahrizal/widya
+ - Baris 42: alifiya
+ - Baris 43: ferry
+ - Baris 44: frasa
+ - Baris 45: fitri
+ - Baris 46: fitri
+ - Baris 47: fitri
+ - Baris 48: kayla
+ - Baris 49: hani
+ - Baris 50: hani
+ - Baris 51: hani
+ - Baris 52: ali
+ - Baris 53: fahrul
+ - Baris 54: salsabila
+ - Baris 55: salsabila
+ - Baris 56: kayla ex
+ - Baris 57: theo
+ - Baris 58: rangga
+ - Baris 59: cindy
+ - Baris 60: bama
+ - Baris 61: zira
+ - Baris 62: cailah/sun
+ - Baris 63: dava/neny
+ - Baris 64: dava/neny
+ - Baris 65: dava/neny
+ - Baris 66: faris
+ - Baris 67: naura
+ - Baris 68: ubay
+ - Baris 69: zidan
+ - Baris 70: zidan
+ - Baris 71: jinan/syla
+ - Baris 72: elya
+ - Baris 73: nata
+ - Baris 74: rafi
+ - Baris 75: argatya
+ - Baris 76: silvi
+ - Baris 77: fidia
+ - Baris 78: fitri
+ - Baris 79: rizal
+ - Baris 80: yuda
+ - Baris 81: fredella
+ - Baris 82: verina
+ - Baris 83: dafa
+ - Baris 84: fitriyani
+ - Baris 86: haikal
+ - Baris 87: erdian
+ - Baris 88: yesa
+ - Baris 89: nicholas
+ - Baris 90: roy
+ - Baris 91: dian
+ - Baris 92: verina ex
+ - Baris 93: dinda
+ - Baris 94: brilliant
+ - Baris 95: beyes
+ - Baris 96: rizki
+ - Baris 97: chika
+ - Baris 98: manji
+ - Baris 99: yahya
+ - Baris 100: beyes ex
+ - Baris 101: yoga
+ - Baris 102: erwin
+ - Baris 103: rian
+ - Baris 104: iqbal
+ - Baris 105: yahezqiel
+ - Baris 106: yoga ex
+ - Baris 107: wahyu
+ - Baris 108: andini
+ - Baris 109: angel
+ - Baris 110: daffa
+ - Baris 111: frasa
+ - Baris 112: roy
+ - Baris 113: dea
+ - Baris 114: bukhori
+ - Baris 115: angeline
+ - Baris 116: rhamadhan
+ - Baris 117: krisna
+ - Baris 118: ivon
+ - Baris 119: dea ex
+ - Baris 120: bayu
+ - Baris 121: fauzi
+ - Baris 122: ryan
+ - Baris 123: atika
+ - Baris 124: adela
+ - Baris 125: rifki
+ - Baris 126: frasa ex
+ - Baris 127: dinda
+ - Baris 128: ni komang
+ - Baris 129: gandi
+ - Baris 130: ibra
+ - Baris 131: okta
+ - Baris 132: arjuna
+ - Baris 133: frasa ex
+ - Baris 134: fikri
+ - Baris 135: andriyan
+ - Baris 136: george
+ - Baris 137: rico
+ - Baris 138: beyes
+ - Baris 139: gandi ex
+ - Baris 140: rona
+ - Baris 141: zidan
+ - Baris 142: abdullah
+ - Baris 143: hasbi
+ - Baris 144: clara
+ - Baris 145: daffa
+ - Baris 146: tesa
+ - Baris 147: silfia
+ - Baris 148: imam
+ - Baris 149: vittha
+ - Baris 150: mela
+ - Baris 151: ayu
+ - Baris 152: alvin
+ - Baris 153: saiful
+ - Baris 154: darul
+ - Baris 155: gizela
+ - Baris 156: arya
+ - Baris 157: rangga
+ - Baris 158: raffi
+ - Baris 159: yolenta
+ - Baris 160: rizki
+ - Baris 161: beyes
+ - Baris 162: ailah
+ - Baris 163: mita
+ - Baris 164: royyan
+ - Baris 165: catur
+ - Baris 166: catur
+ - Baris 167: catur
+ - Baris 168: fahrul
+ - Baris 169: nurul
+ - Baris 170: Agil
+ - Baris 171: rio
+ - Baris 172: rio
+ - Baris 173: ferdiansyah
+ - Baris 174: diandra
+ - Baris 175: clarita
+ - Baris 176: ferdi
+ - Baris 177: akbar
+ - Baris 178: johan
+ - Baris 179: nuraziz
+ - Baris 180: fitria
+ - Baris 181: khusnul
+ - Baris 182: anisa
+ - Baris 183: putri
+ - Baris 184: yoga
+ - Baris 185: luis
+ - Baris 186: ridwan
+ - Baris 187: vicky
+ - Baris 188: alfy
+ - Baris 189: angelina
+ - Baris 190: alvin
+ - Baris 191: mario
+ - Baris 192: mario
+ - Baris 193: mario
+ - Baris 194: wahyu
+ - Baris 195: mutiara
+ - Baris 196: rani
+ - Baris 197: amir
+ - Baris 200: julian
+ - Baris 201: hasto
+ - Baris 202: nabila ex 10jm
+ - Baris 203: yani ex 10jm
+ - Baris 204: rizky
+ - Baris 207: anita
+ - Baris 208: anita
+ - Baris 209: anita
+ - Baris 210: anita
+ - Baris 211: alen
+ - Baris 212: ancha
+ - Baris 213: hakim
+ - Baris 214: edo
+ - Baris 215: romli
+ - Baris 216: wendy
+ - Baris 217: cindy
+
+4. DATA GAGAL DI-INJECT/KONEKSI DB (Total: 0 baris)

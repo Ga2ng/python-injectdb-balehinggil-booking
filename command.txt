@@ -1,0 +1,20 @@
+# DAFTAR COMMAND UNTUK EKSEKUSI SCRIPT PYTHON INJECTOR
+
+Gunakan command prompt (CMD) atau terminal di dalam folder `C:\DEV\python-data-injector\` lalu jalankan perintah-perintah berikut sesuai kebutuhan:
+
+1. TEST KONEKSI DATABASE
+Untuk mengetes apakah script python berhasil terhubung ke database `apartement_db` (local) beserta menampilkan info jumlah baris saat ini:
+> python test_db_connection.py
+
+2. ROLLBACK DATA (MENGHAPUS HASIL INJEKSI SEBELUMNYA)
+Jika terjadi kesalahan dan Anda ingin mereset/menghapus seluruh data yang masuk dari proses injeksi (tanpa menghapus data master):
+> python rollback_injections.py
+
+3. EKSEKUSI INJEKSI DATA BOOKING
+Untuk membaca file CSV, mengkonversi logika status & pembayaran (termasuk partial payment), dan memasukkannya ke database MySQL:
+> python inject_db.py
+
+---
+Catatan: 
+- Seluruh output/log dari eksekusi di atas akan langsung tersimpan ke dalam file .txt masing-masing (`test_connection.txt`, `rollback_log.txt`, `injector_report.txt`, dan `data_anomali.txt`).
+- Pastikan lingkungan terminal/CMD sudah berada di path `C:\DEV\python-data-injector` sebelum menjalankan command.

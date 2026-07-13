@@ -1,0 +1,11 @@
+=== LAPORAN TEST KONEKSI DATABASE ===
+Waktu: 2026-06-10 03:34:31
+Host: 127.0.0.1:3307
+Database: hotelify_balehinggil_prod_db
+
+STATUS: BERHASIL TERHUBUNG
+Server Version: 8.0.45-cll-lve
+Terhubung ke database: hotelify_balehinggil_prod_db
+Jumlah baris data injeksi (bookings) saat ini: 0
+
+Koneksi MySQL telah ditutup.
