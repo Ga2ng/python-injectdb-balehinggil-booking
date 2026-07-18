@@ -23,15 +23,15 @@ def run_rollback():
         
         conn.start_transaction()
         
-        cursor.execute("SELECT COUNT(*) FROM bookings WHERE source = 'migration'")
+        cursor.execute("SELECT COUNT(*) FROM bookings WHERE source = 'migration_2'")
         count_bookings = cursor.fetchone()[0]
         
-        cursor.execute("DELETE FROM bookings WHERE source = 'migration'")
+        cursor.execute("DELETE FROM bookings WHERE source = 'migration_2'")
         
-        cursor.execute("SELECT COUNT(*) FROM activity_logs WHERE source = 'migration'")
+        cursor.execute("SELECT COUNT(*) FROM activity_logs WHERE source = 'migration_2'")
         count_logs = cursor.fetchone()[0]
         
-        cursor.execute("DELETE FROM activity_logs WHERE source = 'migration'")
+        cursor.execute("DELETE FROM activity_logs WHERE source = 'migration_2'")
         
         # Reset total_orders for guests? 
         # Optional: We can just let guests total_orders stay incremented or run a recalculate. 

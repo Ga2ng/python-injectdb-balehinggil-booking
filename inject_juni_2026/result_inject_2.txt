@@ -1,0 +1,15 @@
+=== HASIL PENGECEKAN PAYMENT MIGRATION_2 ===
+
+1. Pembayaran dari Injeksi Data CSV (bookings.source = 'migration_2'):
+   - Jumlah Transaksi : 52 transaksi
+   - Total Nominal    : Rp 24,840,750
+
+2. Pembayaran dari Injeksi Extend Fee (payments.channel = 'migration_2'):
+   - Jumlah Transaksi : 4 transaksi
+   - Total Nominal    : Rp 440,000
+
+--------------------------------------------------
+TOTAL KESELURUHAN MIGRATION_2:
+   - Total Transaksi  : 56 transaksi
+   - Total Nominal    : Rp 25,280,750
+--------------------------------------------------

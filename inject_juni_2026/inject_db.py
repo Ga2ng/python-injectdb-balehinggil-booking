@@ -22,7 +22,9 @@ def parse_date(date_str):
     if not date_str:
         return None
     
-    date_str = date_str.replace('-', ' ').replace('.', ' ')
+    # Remove range if it exists (e.g. 9-10 Juni -> 9 Juni)
+    date_str = re.sub(r'(\d+)\s*-\s*\d+', r'\1', date_str)
+    date_str = date_str.replace('.', ' ')
     parts = date_str.split()
     if len(parts) >= 2:
         day = int(re.sub(r'\D', '', parts[0]) or 1)
@@ -162,7 +164,7 @@ def process_csv():
         return
 
     with open(INPUT_CSV, mode='r', encoding='utf-8-sig') as file:
-        reader = csv.DictReader(file, delimiter=';')
+        reader = csv.DictReader(file, delimiter=',')
         headers = reader.fieldnames
         
         for row_num, row in enumerate(reader, start=2):
@@ -259,7 +261,7 @@ def process_csv():
                 
                 actual_checkin = datetime.combine(check_in_date_raw, jam_checkin)
                 if not jam_checkin_raw or jam_checkin_raw == '-':
-                    jam_transaction = 'NOW()'
+                    jam_transaction = f"'{datetime.combine(check_in_date_raw, time(14, 0))}'" # Default 14:00
                 else:
                     jam_transaction = f"'{actual_checkin}'"
                 
@@ -278,52 +280,51 @@ def process_csv():
                 row_sql.append(f") VALUES (")
                 row_sql.append(f"    '{booking_number}', {unit_id}, {guest_id}, {sql_user_id}, {sql_user_id}, ")
                 row_sql.append(f"    '{sq_guest_name}', '{check_in_date_raw}', '{check_out_date_raw}', '{stay_type}', 1, {total_nights}, ")
-                row_sql.append(f"    '{status}', {total_amount}, {total_amount}, 'IDR', 'migration_2', @payment_type_id, NOW(), NOW()")
+                row_sql.append(f"    '{status}', {total_amount}, {total_amount}, 'IDR', 'migration_2', @payment_type_id, {jam_transaction}, {jam_transaction}")
                 row_sql.append(f");")
                 row_sql.append(f"SET @booking_id = LAST_INSERT_ID();")
                 
                 # Payment
                 row_sql.append(f"INSERT INTO payments (")
                 row_sql.append(f"    booking_id, payment_type_id, channel, amount, currency, status, paid_at, created_at, updated_at")
-                row_sql.append(f") VALUES (@booking_id, @payment_type_id, '{channel}', {paid_amount}, 'IDR', '{payment_status}', {jam_transaction}, NOW(), NOW());")
+                row_sql.append(f") VALUES (@booking_id, @payment_type_id, '{channel}', {paid_amount}, 'IDR', '{payment_status}', {jam_transaction}, {jam_transaction}, {jam_transaction});")
                 
                 # Checkin
                 if status in ['checked_in', 'checked_out']:
                     actual_checkin = datetime.combine(check_in_date_raw, jam_checkin)
                     row_sql.append(f"INSERT INTO checkins (")
                     row_sql.append(f"    booking_id, guest_id, checked_in_by, checked_in_at, actual_checkin_time, deposit_amount, created_at, updated_at")
-                    row_sql.append(f") VALUES (@booking_id, {guest_id}, {sql_user_id}, '{actual_checkin}', '{actual_checkin}', 0, NOW(), NOW());")
+                    row_sql.append(f") VALUES (@booking_id, {guest_id}, {sql_user_id}, '{actual_checkin}', '{actual_checkin}', 0, {jam_transaction}, {jam_transaction});")
                     
                 # Checkout
                 if status == 'checked_out':
                     actual_checkout = datetime.combine(check_out_date_raw, jam_checkout)
                     row_sql.append(f"INSERT INTO checkouts (")
                     row_sql.append(f"    booking_id, guest_id, checked_out_by, checked_out_at, actual_checkout_time, late_fee, damage_fee, created_at, updated_at")
-                    row_sql.append(f") VALUES (@booking_id, {guest_id}, {sql_user_id}, '{actual_checkout}', '{actual_checkout}', 0, 0, NOW(), NOW());")
+                    row_sql.append(f") VALUES (@booking_id, {guest_id}, {sql_user_id}, '{actual_checkout}', '{actual_checkout}', 0, 0, {jam_transaction}, {jam_transaction});")
                     
                 # Occupancy Snapshots
-                snapshot_status = 'checked_in' if status in ['checked_in', 'checked_out'] else 'reserved'
                 curr_date = check_in_date_raw
                 while curr_date < check_out_date_raw:
                     row_sql.append(f"INSERT IGNORE INTO occupancy_snapshots (")
                     row_sql.append(f"    unit_id, date, status, booking_id, created_at, updated_at")
-                    row_sql.append(f") VALUES ({unit_id}, '{curr_date}', '{snapshot_status}', @booking_id, NOW(), NOW());")
+                    row_sql.append(f") VALUES ({unit_id}, '{curr_date}', 'occupied', @booking_id, {jam_transaction}, {jam_transaction});")
                     curr_date += timedelta(days=1)
                     
                 # Activity Logs
                 row_sql.append(f"INSERT INTO activity_logs (type, subject_type, subject_id, action, user_id, source, occurred_at, created_at, updated_at)")
-                row_sql.append(f"VALUES ('booking', 'App\\\\Models\\\\Booking', @booking_id, 'created', {sql_user_id}, 'migration_2', {jam_transaction}, NOW(), NOW());")
+                row_sql.append(f"VALUES ('booking', 'App\\\\Models\\\\Booking', @booking_id, 'booking_created', {sql_user_id}, 'migration_2', {jam_transaction}, {jam_transaction}, {jam_transaction});")
                 
                 row_sql.append(f"INSERT INTO activity_logs (type, subject_type, subject_id, action, user_id, source, occurred_at, created_at, updated_at)")
-                row_sql.append(f"VALUES ('payment', 'App\\\\Models\\\\Booking', @booking_id, 'payment_recorded', {sql_user_id}, 'migration_2', {jam_transaction}, NOW(), NOW());")
+                row_sql.append(f"VALUES ('payment', 'App\\\\Models\\\\Booking', @booking_id, 'payment_recorded', {sql_user_id}, 'migration_2', {jam_transaction}, {jam_transaction}, {jam_transaction});")
                 
                 if status in ['checked_in', 'checked_out']:
                     row_sql.append(f"INSERT INTO activity_logs (type, subject_type, subject_id, action, user_id, source, occurred_at, created_at, updated_at)")
-                    row_sql.append(f"VALUES ('checkin', 'App\\\\Models\\\\Booking', @booking_id, 'checked_in', {sql_user_id}, 'migration_2', {jam_transaction}, NOW(), NOW());")
+                    row_sql.append(f"VALUES ('checkin', 'App\\\\Models\\\\Booking', @booking_id, 'checked_in', {sql_user_id}, 'migration_2', '{actual_checkin}', {jam_transaction}, {jam_transaction});")
                 
                 if status == 'checked_out':
                     row_sql.append(f"INSERT INTO activity_logs (type, subject_type, subject_id, action, user_id, source, occurred_at, created_at, updated_at)")
-                    row_sql.append(f"VALUES ('checkout', 'App\\\\Models\\\\Booking', @booking_id, 'checked_out', {sql_user_id}, 'migration_2', {jam_transaction}, NOW(), NOW());")
+                    row_sql.append(f"VALUES ('checkout', 'App\\\\Models\\\\Booking', @booking_id, 'checked_out', {sql_user_id}, 'migration_2', '{actual_checkout}', {jam_transaction}, {jam_transaction});")
 
                 row_sql.append("") # Empty line separator
                 sql_statements_all.append({

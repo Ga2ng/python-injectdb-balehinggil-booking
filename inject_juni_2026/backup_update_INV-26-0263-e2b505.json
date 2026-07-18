@@ -1,0 +1,72 @@
+{
+    "bookings": [
+        {
+            "id": 854,
+            "booking_number": "INV-26-0263-e2b505",
+            "unit_id": 42,
+            "guest_id": 464,
+            "user_id": 13,
+            "booking_by": 13,
+            "confirmed_by": null,
+            "confirmed_at": null,
+            "guest_name": "Adelia putri Rahmawati",
+            "guest_email": "navy.kkp0624@gmail.com",
+            "guest_phone": "0881026256625",
+            "guest_id_type": "KTP",
+            "guest_id_number": "3578106701040004",
+            "guest_address": "Lebak indah utara 1/28 tambak wedi surabaya",
+            "check_in_date": "2026-06-16 00:00:00",
+            "check_out_date": "2026-06-18 00:00:00",
+            "stay_type": "daily",
+            "number_of_guests": 1,
+            "total_nights": 2,
+            "status": "checked_out",
+            "subtotal": "700000.00",
+            "discount_amount": "75000.00",
+            "promo_id": 7,
+            "tax_amount": "6250.00",
+            "service_fee": "0.00",
+            "total_amount": "631250.00",
+            "currency": "IDR",
+            "payment_type_id": 1,
+            "source": "admin",
+            "special_requests": "{\"notes\":\"\",\"items\":[]}",
+            "notes": null,
+            "created_at": "2026-06-16 00:06:15",
+            "updated_at": "2026-06-16 23:21:15",
+            "deleted_at": null,
+            "room_subtotal": "700000.00",
+            "additional_items_subtotal": "0.00"
+        }
+    ],
+    "payments": [
+        {
+            "id": 874,
+            "booking_id": 854,
+            "payment_type_id": 1,
+            "channel": "cash",
+            "amount": "631250.00",
+            "currency": "IDR",
+            "status": "full",
+            "paid_at": "2026-06-16 00:06:15",
+            "gateway_name": null,
+            "gateway_reference": null,
+            "gateway_response": null,
+            "reference_number": null,
+            "notes": "Pembayaran tunai pelunasan penuh (100%) Rp 631.250 dari total Rp 631.250 \u00b7 INV-26-0263-e2b505 Komposisi tagihan: sewa Rp 700.000.",
+            "created_at": "2026-06-16 00:06:15",
+            "updated_at": "2026-06-16 00:06:15"
+        }
+    ],
+    "occupancy_snapshots": [
+        {
+            "id": 2652,
+            "unit_id": 42,
+            "date": "2026-06-16 00:00:00",
+            "status": "checked_in",
+            "booking_id": 854,
+            "created_at": "2026-06-13 18:12:45",
+            "updated_at": "2026-06-16 00:06:31"
+        }
+    ]
+}

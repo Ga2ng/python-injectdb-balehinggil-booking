@@ -1,5 +1,5 @@
 === LAPORAN ROLLBACK INJEKSI ===
-Waktu: 2026-06-13 18:13:30
+Waktu: 2026-07-17 15:22:26
 
-BERHASIL ROLLBACK: 209 baris dari tabel bookings (beserta cascade payment, checkin, checkout, occupancy_snapshots)
-BERHASIL ROLLBACK: 832 baris dari tabel activity_logs
+BERHASIL ROLLBACK: 52 baris dari tabel bookings (beserta cascade payment, checkin, checkout, occupancy_snapshots)
+BERHASIL ROLLBACK: 207 baris dari tabel activity_logs
